@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write  # needed to start publish.yml
     
     steps:
     - uses: actions/checkout@v4
@@ -72,4 +73,13 @@ jobs:
         name: Release v${{ steps.get_version.outputs.version }}
         body_path: CHANGELOG.md
         draft: false
-        prerelease: false 
+        prerelease: false
+
+    # A release created with GITHUB_TOKEN does not trigger publish.yml, so it
+    # has to be started explicitly.
+    - name: Publish to PyPI
+      if: steps.check_changes.outputs.has_changes == 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh workflow run publish.yml --ref "v${{ steps.get_version.outputs.version }}" -f publish_to_pypi=true
