@@ -40,7 +40,9 @@ to_ignore_re = re.compile('|'.join([
 
     r'(?:@\w+\b)',  # Mentions, i.e. @andaluh
     r'(?:#\w+\b)',  # Hashtags, i.e. #andaluh
-    r'(?=\b[MCDXLVI]{1,8}\b)M{0,4}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})'  # roman numerals  # NOQA 501
+    # Roman numerals, i.e. XXI, xxi. The whole word has to be a numeral, so
+    # "civil" or "mil" are not. "vi" and "Vi" are the verb "ver", "VI" is a 6.
+    r'(?=\b[MCDXLVI]{1,8}\b)(?!(?-i:[Vv]i)\b)M{0,4}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?!\w)'  # NOQA 501
 ]), re.UNICODE | re.IGNORECASE)
 
 # Auxiliary functions
