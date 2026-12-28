@@ -42,6 +42,18 @@ def test_case(request):
     ('Oye sexy psiquiatra @miguel, la #web HTTPS://andaluh.es/transcriptor no çale en google.es pero çi en http://google.com?utm=13_123.html #porqueseñor',
      'Oye çêççy çiquiatra @miguel, la #web HTTPS://andaluh.es/transcriptor no çale en google.es pero çi en http://google.com?utm=13_123.html #porqueseñor',
      {'escape_links': True}),
+    # Words starting like a roman numeral are transliterated
+    ('La guerra civil dejó mil vides, la GUERRA CIVIL dejó MIL',
+     'La gerra çibîh dehó mîh bidê, la GERRA ÇIBÎH dehó MÎH',
+     {'escape_links': True}),
+    # "vi" is a verb unless it is uppercase
+    ('Vi el capítulo VI y vi a Felipe',
+     'Bi er capítulo VI y bi a Felipe',
+     {'escape_links': True}),
+    # Roman numerals, units and single letters are kept
+    ('El siglo XXI, el siglo xv, Luis XIV y Juan Carlos I: 2 x 3 son 5 cm',
+     'Er çiglo XXI, er çiglo xv, Luîh XIV y Huan Câl-lô I: 2 x 3 çon 5 cm',
+     {'escape_links': True}),
 ])
 def test_case_with_params(request):
     return request.param
